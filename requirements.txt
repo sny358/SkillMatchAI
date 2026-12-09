@@ -1,0 +1,10 @@
+# Flask>=3.0
+# pypdf>=4.0
+# python-docx>=1.1
+# gunicorn>=21.2
+
+Flask
+gunicorn
+scikit-learn
+PyPDF2
+python-docx                                                                                                                         

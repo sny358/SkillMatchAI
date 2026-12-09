@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoleFinder – Upload resume, find your job role</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header class="top"><div class="wrap bar"><div class="logo">🎯 Role<span>Finder</span></div>
+<button id="langBtn" class="ghost" aria-label="Toggle language">हिंदी</button></div></header>
+<main class="wrap">
+<section class="hero"><h1 data-i="h1">Resume upload karo, apna job role pata karo</h1>
+<p data-i="sub">Upload your resume. We find the roles that fit you, what skills you are missing, and how to learn them, free.</p></section>
+
+<section class="card" id="uploadCard">
+<form id="form">
+<label id="drop" class="drop" for="file" tabindex="0">
+<input type="file" id="file" name="resume" accept=".pdf,.docx,.txt" hidden>
+<div class="big">📄</div><b data-i="drop">Drop your resume here or click to browse</b>
+<small>PDF, DOCX or TXT · max 5 MB · <span data-i="priv">stored only as extracted skills</span></small>
+<span id="fname" class="fname"></span></label>
+<label class="lbl" for="extra" data-i="extra">No resume? Or want to add skills? Type them (comma separated)</label>
+<textarea id="extra" rows="2" placeholder="e.g. typing, tally, GST, customer service, python"></textarea>
+<button class="primary" id="go" type="submit" data-i="go">Find my job roles</button>
+<div id="err" class="err" role="alert" hidden></div>
+</form></section>
+
+<section id="loading" class="center" hidden><div class="spin"></div><p>Reading your resume…</p></section>
+
+<section id="result" hidden>
+<div class="card summary"><div><h2 data-i="you">Your profile</h2><p id="meta" class="muted"></p></div>
+<button class="ghost" id="print">🖨 Save as PDF</button></div>
+<div class="card"><h3 data-i="skills">Skills we found</h3><div id="skills" class="chips"></div></div>
+<h2 data-i="top">Best-fit roles for you</h2>
+<div id="roles" class="grid"></div>
+<div class="card"><h3 data-i="tips">Resume improvement tips</h3><ul id="tips"></ul></div>
+</section>
+
+<section class="card" id="histCard" hidden><h3 data-i="hist">Previous analyses</h3><ul id="hist" class="hist"></ul></section>
+</main>
+<footer class="wrap foot">Built with Flask + SQLite · Salary ranges are indicative Indian entry-to-mid ranges, not guarantees.</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script></body></html>
